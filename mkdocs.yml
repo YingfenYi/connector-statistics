@@ -1,0 +1,67 @@
+site_name: 连接器工程统计学教程
+site_url: https://yingfenyi.github.io/connector-statistics/
+repo_url: https://github.com/YingfenYi/connector-statistics
+site_description: Statistics for Connector Engineering — 从零开始，中文讲解，术语附英文
+docs_dir: docs
+exclude_docs: |
+  notes/_template.md
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# 新增章节、案例时在这里登记（见 CLAUDE.md）
+nav:
+  - 首页: index.md
+  - 学习路线图: 00-roadmap.md
+  - 术语表: glossary.md
+  - 章节:
+      - 第 1 章 数据与描述统计: chapters/ch01-data-and-descriptive-statistics.md
+  - 案例:
+      - 案例 01 LLCR 异常读数: cases/case01-llcr-outlier.md
+  - 问答笔记: notes/index.md
