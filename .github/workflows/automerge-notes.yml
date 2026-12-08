@@ -1,0 +1,52 @@
+# 自动合并学习笔记 PR：
+# 只合并标题以“学习笔记”开头、作者是仓库所有者、且只改动 docs/ 的 PR，
+# 合并前先做一次严格构建，构建通过后合并并触发网站发布。
+name: Auto-merge study notes
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    if: >-
+      startsWith(github.event.pull_request.title, '学习笔记') &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Only docs/ changed?
+        run: |
+          files=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json files --jq '.files[].path')
+          echo "$files"
+          if echo "$files" | grep -qv '^docs/'; then
+            echo "::notice::PR 改动了 docs/ 以外的文件，不自动合并"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - name: Merge
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+      # GITHUB_TOKEN 合并产生的 push 不会触发其他 workflow，所以手动触发发布
+      - name: Trigger deploy
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
