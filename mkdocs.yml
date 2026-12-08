@@ -62,6 +62,10 @@ nav:
   - 术语表: glossary.md
   - 章节:
       - 第 1 章 数据与描述统计: chapters/ch01-data-and-descriptive-statistics.md
+      - 第 2 章 数据可视化: chapters/ch02-graphical-analysis.md
+      - 第 3 章 概率基础: chapters/ch03-probability-basics.md
+      - 第 4 章 正态分布: chapters/ch04-normal-distribution.md
   - 案例:
       - 案例 01 LLCR 异常读数: cases/case01-llcr-outlier.md
+      - 案例 02 材料可比性（小样本）: cases/case02-material-comparability-small-samples.md
   - 问答笔记: notes/index.md

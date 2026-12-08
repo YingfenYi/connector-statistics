@@ -3,14 +3,20 @@
 > 0 基础起步。前两阶段是地基，后三阶段对应你的工作场景，可以按需求调整顺序。
 > 状态：`[ ]` 未开始 · `[~]` 学习中 · `[x]` 已完成（自测题通过）
 
+## 插队案例（按工作需要优先）
+
+| 案例 | 内容 | 相关章节 |
+|---|---|---|
+| [案例 02：材料可比性（小样本）](cases/case02-material-comparability-small-samples.md) | 替换材料 vs 原材料，机械 n=2、SI n=1，等价 vs 可比 | 02, 07–09, 12, 19, 22 |
+
 ## 阶段 1：数据与概率基础（Foundations）
 
 | # | 章节 | 连接器场景 | 状态 |
 |---|---|---|---|
 | 01 | [数据与描述统计（Data & Descriptive Statistics）](chapters/ch01-data-and-descriptive-statistics.md) | LLCR 读数的平均值、离散程度、异常点 | [ ] |
-| 02 | 数据可视化（Graphical Analysis）：直方图、箱线图、散点图、趋势图 | 插拔力分布、多批次对比 | [ ] |
-| 03 | 概率基础（Probability Basics） | 不良率、良率（yield） | [ ] |
-| 04 | 正态分布（Normal Distribution） | 端子尺寸、正向力 | [ ] |
+| 02 | [数据可视化（Graphical Analysis）](chapters/ch02-graphical-analysis.md)：直方图、箱线图、散点图、趋势图 | 插拔力分布、多批次对比 | [ ] |
+| 03 | [概率基础（Probability Basics）](chapters/ch03-probability-basics.md) | 多 pin 合格率、直通率、抽样能否发现不良 | [ ] |
+| 04 | [正态分布（Normal Distribution）](chapters/ch04-normal-distribution.md) | 正向力超规格 ppm、端子尺寸 | [ ] |
 | 05 | 其他常用分布（Binomial / Poisson / Lognormal / Weibull） | pass/fail 测试、缺陷计数、寿命数据 | [ ] |
 
 ## 阶段 2：统计推断（Statistical Inference）
@@ -63,5 +69,6 @@
 ## 学习日志（Log）
 | 日期 | 内容 |
 |---|---|
+| 2026-12-08 | 新增第 2–4 章；插队案例 02（材料可比性） |
 | 2026-12-08 | ch01 §5.3 追问：为什么除以 n−1 |
 | 2026-12-05 | 教程框架建立，第 1 章初版；发布为网站 |

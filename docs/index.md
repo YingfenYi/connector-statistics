@@ -9,6 +9,7 @@
 - [学习路线图](00-roadmap.md)：全部章节、进度、薄弱点
 - [术语表](glossary.md)：中英对照，按章节分组
 - [第 1 章：数据与描述统计](chapters/ch01-data-and-descriptive-statistics.md)
+- ⭐ [案例 02：小样本下的材料可比性](cases/case02-material-comparability-small-samples.md)：替换材料 vs 原材料，等价还是可比？
 - [问答笔记](notes/index.md)：每次追问的整理记录
 
 ## 怎么用

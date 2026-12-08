@@ -6,7 +6,7 @@ status: draft
 
 # 第 1 章：数据与描述统计（Data & Descriptive Statistics）
 
-← [路线图](../00-roadmap.md) · [术语表](../glossary.md) · 下一章：数据可视化（待写）
+← [路线图](../00-roadmap.md) · [术语表](../glossary.md) · 下一章：[第 2 章 数据可视化](ch02-graphical-analysis.md) →
 
 ## 学习目标（Learning objectives）
 学完本章，你能够：
